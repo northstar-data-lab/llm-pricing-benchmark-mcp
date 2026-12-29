@@ -1,0 +1,36 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "recordType",
+          "provider",
+          "modelId",
+          "displayName",
+          "contextLength",
+          "promptPricePer1MUsd",
+          "completionPricePer1MUsd",
+          "estimatedMonthlyCostUsd",
+          "modelUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "recordType": { "label": "Type", "format": "text" },
+          "provider": { "label": "Provider", "format": "text" },
+          "modelId": { "label": "Model ID", "format": "text" },
+          "displayName": { "label": "Name", "format": "text" },
+          "contextLength": { "label": "Context", "format": "number" },
+          "promptPricePer1MUsd": { "label": "Input $/1M", "format": "number" },
+          "completionPricePer1MUsd": { "label": "Output $/1M", "format": "number" },
+          "estimatedMonthlyCostUsd": { "label": "Est. Monthly $", "format": "number" },
+          "modelUrl": { "label": "Model Page", "format": "link" }
+        }
+      }
+    }
+  }
+}

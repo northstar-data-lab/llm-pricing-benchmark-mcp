@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "llm-pricing-benchmark-mcp",
+  "title": "AI Model & LLM API Pricing, Context & Open-Weights Intel (MCP)",
+  "description": "Zero-proxy AI FinOps & LLM routing MCP Actor covering 450+ live commercial/open LLM APIs (per-1M-token pricing, context windows, modalities, monthly workload cost comparison) and HuggingFace Hub open-weights models.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

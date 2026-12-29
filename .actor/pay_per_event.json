@@ -1,0 +1,7 @@
+{
+  "record-extracted": {
+    "eventTitle": "AI Model Pricing / Benchmark Record Extracted",
+    "eventDescription": "Charged per normalized LLM API pricing spec, FinOps workload cost comparison, or HuggingFace open-weights model record returned.",
+    "eventPriceUsd": 0.005
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "title": "AI Model & LLM API Pricing, Context & Open-Weights Intel Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "AI Model Intelligence Mode",
+      "type": "string",
+      "description": "Choose between live LLM API pricing catalog, FinOps monthly workload cost comparison, or HuggingFace Hub open-weights model leaderboard.",
+      "enum": [
+        "llm_api_pricing",
+        "model_cost_compare",
+        "huggingface_open_models"
+      ],
+      "enumTitles": [
+        "Live LLM API Pricing & Specs (450+ Models via OpenRouter)",
+        "FinOps Monthly Workload Cost Comparison (Rank Models by Monthly Spend)",
+        "HuggingFace Open-Weights Model Leaderboard (Downloads, Likes, Licenses)"
+      ],
+      "default": "llm_api_pricing",
+      "editor": "select"
+    },
+    "providers": {
+      "title": "Provider Prefix Filter (Optional, e.g., openai, anthropic, google, deepseek, qwen)",
+      "type": "array",
+      "description": "Optional provider slugs to filter LLM API models (matched against the prefix before '/' in model ID).",
+      "editor": "stringList",
+      "prefill": [
+        "openai",
+        "anthropic",
+        "google",
+        "deepseek"
+      ]
+    },
+    "keywords": {
+      "title": "Model Name / Keyword Filter (Optional)",
+      "type": "array",
+      "description": "Optional case-insensitive keywords matched against model ID, display name, or description.",
+      "editor": "stringList"
+    },
+    "maxPromptPricePer1M": {
+      "title": "Max Input Price per 1M Tokens USD (Optional)",
+      "type": "number",
+      "description": "Filter LLM API models whose input/prompt price per 1M tokens is <= this USD cap (0 = no cap).",
+      "default": 0,
+      "minimum": 0,
+      "editor": "number"
+    },
+    "minContextLength": {
+      "title": "Minimum Context Window (Tokens, Optional)",
+      "type": "integer",
+      "description": "Filter LLM API models with context_length >= this value (e.g., 128000 for 128k+).",
+      "default": 0,
+      "minimum": 0,
+      "editor": "number"
+    },
+    "onlyOpenWeight": {
+      "title": "Only Open-Weight Models (llm_api_pricing / model_cost_compare)",
+      "type": "boolean",
+      "description": "When true, restricts LLM API catalog results to open-weight models.",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "monthlyInputTokensM": {
+      "title": "Monthly Input Volume (Millions of Tokens, model_cost_compare)",
+      "type": "number",
+      "description": "Estimated monthly input tokens in millions for FinOps monthly spend calculation.",
+      "default": 100,
+      "minimum": 0,
+      "editor": "number"
+    },
+    "monthlyOutputTokensM": {
+      "title": "Monthly Output Volume (Millions of Tokens, model_cost_compare)",
+      "type": "number",
+      "description": "Estimated monthly output tokens in millions for FinOps monthly spend calculation.",
+      "default": 25,
+      "minimum": 0,
+      "editor": "number"
+    },
+    "hfTask": {
+      "title": "HuggingFace Pipeline Task Filter (Optional, huggingface_open_models)",
+      "type": "string",
+      "description": "Optional HuggingFace pipeline_tag filter (e.g., text-generation, feature-extraction, image-text-to-text, automatic-speech-recognition).",
+      "editor": "textfield"
+    },
+    "hfSort": {
+      "title": "HuggingFace Sort Field (huggingface_open_models)",
+      "type": "string",
+      "description": "Sort HuggingFace open-weights models by downloads, likes, or trendingScore.",
+      "enum": [
+        "downloads",
+        "likes",
+        "trendingScore"
+      ],
+      "enumTitles": [
+        "Most Downloaded (30d)",
+        "Most Liked",
+        "Trending Score"
+      ],
+      "default": "downloads",
+      "editor": "select"
+    },
+    "maxItems": {
+      "title": "Maximum Records to Return",
+      "type": "integer",
+      "description": "Cap total Dataset records pushed to control Pay-Per-Event spend (0 = no cap).",
+      "default": 30,
+      "minimum": 0,
+      "maximum": 500,
+      "editor": "number"
+    }
+  }
+}

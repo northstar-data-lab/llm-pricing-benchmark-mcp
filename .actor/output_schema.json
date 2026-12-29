@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "AI Model & LLM API Pricing, Context & Open-Weights Intel Output",
+  "description": "Normalized LLM API per-1M-token pricing, workload FinOps spend estimates, or HuggingFace open-weights model records plus run diagnostics.",
+  "type": "object",
+  "properties": {
+    "records": {
+      "type": "string",
+      "title": "Extracted AI Model Records (Dataset)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run Summary & Diagnostics (JSON)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

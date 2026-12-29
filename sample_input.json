@@ -1,0 +1,13 @@
+{
+  "mode": "model_cost_compare",
+  "providers": [
+    "openai",
+    "anthropic",
+    "google",
+    "deepseek"
+  ],
+  "minContextLength": 128000,
+  "monthlyInputTokensM": 100,
+  "monthlyOutputTokensM": 25,
+  "maxItems": 10
+}
